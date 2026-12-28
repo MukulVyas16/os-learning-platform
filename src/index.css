@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050a18;
+  --surface: rgba(17, 28, 58, 0.85);
+  --ink: #f0f4ff;
+  --muted: #9fb0d4;
+  --line: rgba(120, 150, 255, 0.22);
+  --accent: #6a94ff;
+  --amber: #f2b134;
+  --green: #1f9d78;
+  --rose: #d9465f;
+  --radius: 14px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background: transparent;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    line-height: 1.1;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+}
+
+/* Cosmic animated background from user stylesheet */
+.os-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 700px at 8% -10%, #1f2f8a 0%, transparent 60%),
+    radial-gradient(900px 640px at 96% 4%, #4a22a0 0%, transparent 55%),
+    radial-gradient(1000px 520px at 50% 66%, rgba(18, 190, 165, 0.28) 0%, transparent 65%),
+    linear-gradient(180deg, #040814 0%, #070d22 55%, #0a1230 100%);
+}
+
+.os-bg::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(106, 148, 255, 0),
+    rgba(106, 148, 255, 0.45),
+    rgba(167, 139, 250, 0),
+    rgba(62, 224, 160, 0.35),
+    rgba(236, 100, 190, 0),
+    rgba(106, 148, 255, 0.38),
+    rgba(106, 148, 255, 0)
+  );
+  filter: blur(80px);
+  opacity: 0.65;
+  mix-blend-mode: screen;
+  animation: os-spin 80s linear infinite, os-hue 40s linear infinite;
+}
+
+.os-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 40px 60px, #fff, transparent 100%),
+    radial-gradient(1.2px 1.2px at 150px 210px, #cfe0ff, transparent 100%),
+    radial-gradient(1.8px 1.8px at 310px 90px, #fff, transparent 100%),
+    radial-gradient(1.2px 1.2px at 420px 330px, #e6dcff, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90px 380px, #fff, transparent 100%),
+    radial-gradient(1px 1px at 240px 300px, #bcd2ff, transparent 100%),
+    radial-gradient(1.4px 1.4px at 480px 160px, #fff, transparent 100%);
+  background-size: 620px 520px;
+  animation: os-twinkle 6s ease-in-out infinite alternate;
+}
+
+.os-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.os-b1 {
+  width: 560px;
+  height: 560px;
+  background: #3b62ff;
+  opacity: 0.45;
+  top: -160px;
+  left: 10%;
+  animation: os-d1 22s ease-in-out infinite alternate;
+}
+
+.os-b2 {
+  width: 500px;
+  height: 500px;
+  background: #8a3cff;
+  opacity: 0.42;
+  bottom: -140px;
+  right: 4%;
+  animation: os-d2 26s ease-in-out infinite alternate;
+}
+
+.os-b3 {
+  width: 420px;
+  height: 420px;
+  background: #12c2a8;
+  opacity: 0.28;
+  top: 42%;
+  left: 40%;
+  animation: os-d3 30s ease-in-out infinite alternate;
+}
+
+.os-gridlines {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: -6%;
+  height: 58%;
+  background-image:
+    linear-gradient(rgba(120, 160, 255, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 160, 255, 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(420px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 88%);
+  mask-image: linear-gradient(to top, #000 8%, transparent 88%);
+  opacity: 0.4;
+  animation: os-floor 5s linear infinite;
+}
+
+.os-shooting-star {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: 160px;
+  height: 2px;
+  left: -10%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff);
+  filter: drop-shadow(0 0 6px rgba(160, 190, 255, 0.9));
+}
+
+.os-shoot-1 {
+  top: 12%;
+  animation: os-shoot 11s linear infinite 2s;
+}
+
+.os-shoot-2 {
+  top: 34%;
+  animation: os-shoot 15s linear infinite 8s;
+}
+
+@keyframes os-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes os-hue {
+  from {
+    filter: blur(80px) hue-rotate(0);
+  }
+  to {
+    filter: blur(80px) hue-rotate(360deg);
+  }
+}
+
+@keyframes os-twinkle {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes os-d1 {
+  to {
+    transform: translate(200px, 150px) scale(1.18);
+  }
+}
+
+@keyframes os-d2 {
+  to {
+    transform: translate(-220px, -130px) scale(1.22);
+  }
+}
+
+@keyframes os-d3 {
+  to {
+    transform: translate(-170px, 110px) scale(0.85);
+  }
+}
+
+@keyframes os-floor {
+  to {
+    background-position: 0 64px;
+  }
+}
+
+@keyframes os-shoot {
+  0% {
+    transform: translate(0) rotate(24deg);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  9%,
+  100% {
+    transform: translate(75vw, 34vh) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes os-slice-grow {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+    transform-origin: left;
+  }
+}
+
+.animate-slice-grow {
+  animation: os-slice-grow 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 820px) {
+  .os-bg::before {
+    filter: blur(60px);
+    opacity: 0.5;
+  }
+  .os-shoot-2 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .os-bg::before,
+  .os-bg::after,
+  .os-blob,
+  .os-gridlines,
+  .os-shooting-star,
+  .animate-slice-grow {
+    animation: none !important;
+    transition: none !important;
+  }
+}

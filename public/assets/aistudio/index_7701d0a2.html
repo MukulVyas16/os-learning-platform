@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS Visual Lab | An Interactive and Animated OS Learning Platform</title>
+  <meta name="description" content="OS Visual Lab: five interactive simulators covering the core units of Operating Systems. Built by Team TerraForge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">OS Visual Lab</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <nav id="navLinks">
+      <a href="#units">Units</a>
+      <a href="#how">How to use</a>
+      <a href="#team">Team</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>See how an operating system actually thinks.</h1>
+        <p>Five interactive simulators, one for each core OS unit. Pick a unit, change the inputs, and watch the algorithm run step by step.</p>
+        <a class="btn" href="#units">Explore the simulators</a>
+      </div>
+
+      <div class="cpu" aria-label="Animated CPU scheduling demo (Round Robin)">
+        <div class="cpu-head">
+          <span>Round Robin, quantum = 2</span>
+          <span id="clock">t = 0</span>
+        </div>
+        <div class="gantt" id="gantt"></div>
+        <div class="queue-label">Ready queue</div>
+        <div class="queue" id="queue"></div>
+      </div>
+    </section>
+
+    <section id="units" class="section">
+      <h2>The five units</h2>
+      <p class="lead">Each simulator is built and hosted by a different group. Open one in a new tab.</p>
+      <div class="grid" id="unitGrid"></div>
+    </section>
+
+    <section id="how" class="section alt">
+      <h2>How to use the lab</h2>
+      <ol class="steps">
+        <li><strong>Choose a unit</strong> that matches what you are studying.</li>
+        <li><strong>Enter your own inputs</strong>, such as process burst times or page reference strings.</li>
+        <li><strong>Run the animation</strong> and compare the result with your hand-worked answer.</li>
+      </ol>
+    </section>
+
+    <section id="team" class="section">
+      <h2>Team TerraForge</h2>
+      <p class="lead">TerraForge built this portal and coordinated the five simulator groups.</p>
+      <div class="grid team" id="teamGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-team">
+  <figure><img src="images/mukul_image.jpg" alt="Mukul"><figcaption>Mukul</figcaption></figure>
+  <figure><img src="images/moksha_image.jpg" alt="Moksha"><figcaption>Moksha</figcaption></figure>
+  <figure><img src="images/mitushi_image.jpg" alt="Mitushi"><figcaption>Mitushi</figcaption></figure>
+  <figure><img src="images/khushal_image.jpg" alt="Khushal"><figcaption>Khushal</figcaption></figure>
+</div>
+    <p>OS Visual Lab &middot; CSIT, RGPV Bhopal &middot; <a href="https://github.com/MukulVyas16/os-visual-lab">Source on GitHub</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

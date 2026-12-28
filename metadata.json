@@ -1,0 +1,6 @@
+{
+  "name": "OS Visual Lab",
+  "description": "An Interactive and Animated OS Learning Platform by Team TerraForge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
