@@ -195,27 +195,8 @@ export default function App() {
         </section>
       </main>
 
-      {/* Footer with team portraits matching original layout */}
-      <footer className="border-t border-[rgba(120,150,255,0.18)] py-10 px-6 text-center">
-        <div className="flex flex-wrap justify-center gap-7 mb-6">
-          {TEAM.map((member) => (
-            <figure key={member.name} className="flex flex-col items-center">
-              <div className="mb-2">
-                <TeamAvatar
-                  name={member.name}
-                  initials={member.initials}
-                  photo={member.photo}
-                  objectPosition={member.photoPosition}
-                  accent={member.accent}
-                  size="lg"
-                />
-              </div>
-              <figcaption className="text-[#f0f4ff] font-semibold text-[0.95rem]">
-                {member.name}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+      {/* Footer */}
+      <footer className="border-t border-[rgba(120,150,255,0.18)] py-9 px-6 text-center">
         <p className="text-[#9fb0d4] text-sm">
           <span>OS Visual Lab</span>
           <span className="mx-2" aria-hidden="true">
